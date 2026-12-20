@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wraqi: your papers in Poland, step by step</title>
-<meta name="description" content="Simple steps for residence card, work permit, PESEL and more in Poland. Arabic, Darija, French, English.">
+<meta name="description" content="Simple steps for residence card, work permit, PESEL and more in Poland. Arabic, Darija, French, English, Polish.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wraqi">
-<meta name="theme-color" content="#0f3d91">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f3d91'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e5a45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e5a45'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0f3d91;--yellow:#ffd84a;--green:#12a150;--red:#c92a2a;--bg:#f5f7fb;--card:#fff;--ink:#101418;--muted:#4b5563;--line:#e5e7eb}
+:root{--blue:#0e5a45;--yellow:#f4b942;--green:#12a150;--red:#c92a2a;--bg:#faf6ef;--card:#fff;--ink:#101418;--muted:#4b5563;--line:#eadfce}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{font:17px/1.5 Manrope,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
 [lang=ar] body,[lang=ary] body{font-family:Cairo,Manrope,system-ui,sans-serif}
-header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 14px;position:sticky;top:0;z-index:5}
+header{background:linear-gradient(135deg,#0e5a45,#0b4a39);border-bottom:4px solid #c1272d;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 14px;position:sticky;top:0;z-index:5}
 .bar{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
 h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.3px;cursor:pointer}
 h1 b{color:var(--yellow)}
@@ -25,7 +25,7 @@ h1 b{color:var(--yellow)}
 .lang{margin-inline-start:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;font:inherit;font-size:15px;padding:8px 6px;min-height:44px}
 .lang option{color:#101418}
 main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
-.country{display:inline-block;background:#fff;color:var(--blue);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-top:6px}
+.country{display:inline-block;background:#fff;color:#c1272d;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-top:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
 .deadline h2{font-size:18px;margin:0 0 8px}
 .deadline input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cbd2dc;border-radius:10px;width:100%;max-width:260px;background:#fff;color:#101418;min-height:46px}
@@ -35,7 +35,7 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
 .topic{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:inherit;width:100%}
 .topic:hover{border-color:var(--blue)}
 .topic:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.ico{flex:none;font-size:28px;line-height:1;width:48px;height:48px;border-radius:12px;background:#eef3ff;display:flex;align-items:center;justify-content:center}
+.ico{flex:none;font-size:28px;line-height:1;width:48px;height:48px;border-radius:12px;background:#fbeede;display:flex;align-items:center;justify-content:center}
 .topic b{display:block;font-size:17px}
 .topic span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .prog{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:var(--green)}
@@ -59,7 +59,7 @@ ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;to
 .links a::after{content:'↗';flex:none}
 .legal{font-size:13px;color:var(--muted);text-align:center;margin-top:24px}
 .share{display:block;margin:18px auto 0;font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:var(--yellow);color:#101418;cursor:pointer}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eef0f3;--muted:#a3aab5;--line:#262a31}.ico{background:#1f2a44}.warn{background:#2b2113;border-color:#5c4419}.links a,button.back,.detail h3{color:#8fb3ff}.warn h3{color:#fbbf24}}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eef0f3;--muted:#a3aab5;--line:#262a31}.ico{background:#3a2a1c}.warn{background:#2b2113;border-color:#5c4419}.links a,button.back,.detail h3{color:#7fd1b0}.warn h3{color:#fbbf24}}
 </style>
 </head>
 <body>
@@ -67,7 +67,7 @@ ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;to
   <div class="bar">
     <h1 id="home">Wraqi <b>وراقي</b></h1>
     <select class="lang" id="lang" aria-label="Language">
-      <option value="ary">الدارجة</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
+      <option value="ary">الدارجة</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="pl">Polski</option>
     </select>
   </div>
   <div class="tag"><span data-t="tagline"></span><br><span class="country">🇵🇱 <span data-t="country"></span></span></div>
@@ -209,6 +209,47 @@ const TOPICS = [
  links:[{u:'tel:19524',l:{en:'Call Zielona Linia 19524',fr:'Appeler Zielona Linia 19524',ar:'اتصل بـ 19524',ary:'عيّط لـ 19524'}},{u:'https://zielonalinia.gov.pl',l:{en:'Zielona Linia website',fr:'Site Zielona Linia',ar:'موقع Zielona Linia',ary:'السيت ديال Zielona Linia'}},{u:'https://np.ms.gov.pl',l:{en:'Book free legal help',fr:'Réserver une aide juridique gratuite',ar:'احجز مساعدة قانونية مجانية',ary:'خود موعد للمساعدة القانونية'}},{u:'https://migrant.poznan.uw.gov.pl/en',l:{en:'Foreigners’ info, Poznań office (example)',fr:'Infos étrangers, voïvodie de Poznań (exemple)',ar:'معلومات للأجانب، محافظة بوزنان (مثال)',ary:'معلومات للبرانيين، ولاية بوزنان (مثال)'}}]}
 ];
 
+T.pl = {tagline:'Twoje dokumenty w Polsce, krok po kroku.',country:'Polska',dlTitle:'Kiedy kończy się Twoja wiza lub karta?',dlHelp:'Wpisz datę. Powiemy Ci, kiedy złożyć wniosek.',
+ dlLate:'Ta data już minęła. Zadzwoń dziś na Zieloną Linię 19524 lub do urzędu wojewódzkiego.',dlNow:'Zostało tylko {d} dni! Złóż wniosek w MOS dzisiaj.',dlOk:'Zostało {d} dni. Złóż wniosek w MOS do {date} (bezpieczniej tydzień wcześniej).',
+ steps:'Kroki',docs:'Przygotuj te dokumenty',docsNote:'Zaznacz każdy dokument, gdy go masz. Zapisane w telefonie.',cost:'Koszt',warn:'Uwaga',links:'Strony urzędowe',back:'← Wstecz',
+ ready:'{n} z {m} dokumentów gotowe',share:'Udostępnij aplikację',copied:'Link skopiowany!',
+ legal:'To prosty poradnik, a nie porada prawna. Przepisy się zmieniają. Zawsze sprawdź stronę urzędową lub zapytaj w urzędzie. Aktualizacja: grudzień 2026.'};
+const PL = {
+address:{t:'Zamelduj się',s:'Meldunek: powiedz urzędowi, gdzie mieszkasz. Bezpłatnie.',
+ steps:['Poproś właściciela mieszkania o podpis na formularzu (zgłoszenie pobytu), że tam mieszkasz.','Idź do urzędu miasta lub gminy, do działu meldunkowego. Obywatele spoza UE nie mogą zrobić tego online.','Zrób to w pierwszych dniach pod nowym adresem. Strona urzędowa mówi: najpóźniej 4. dnia.','Jeśli nie masz jeszcze numeru PESEL, zwykle dostaniesz go przy okazji. Poproś o niego.'],
+ docs:['Paszport','Wiza, karta pobytu lub zaświadczenie o złożeniu wniosku z MOS','Umowa najmu','Formularz podpisany przez właściciela'],
+ cost:'Bezpłatnie (zaświadczenie papierowe kosztuje 17 zł)',warn:'Jeśli właściciel nie chce podpisać, możesz złożyć wniosek i wyjaśnić to na piśmie. Urząd to sprawdzi.',links:['Zameldowanie dla cudzoziemców (gov.pl)']},
+pesel:{t:'PESEL i Profil Zaufany',s:'Twój numer w Polsce i darmowe logowanie do urzędów online.',
+ steps:['PESEL dostajesz przy zameldowaniu. Jeśli nie możesz się zameldować, złóż wniosek o PESEL w dowolnym urzędzie gminy. Bezpłatnie.','Profil Zaufany to Twój darmowy podpis online. Potrzebujesz go, aby złożyć wniosek o kartę pobytu w MOS.','Najłatwiej: w aplikacji lub na stronie polskiego banku poszukaj „Profil Zaufany”. Potrzebny jest PESEL.','Nie masz polskiego banku? Idź z paszportem do urzędu gminy, ZUS lub urzędu skarbowego.'],
+ docs:['Paszport','Wniosek o PESEL (w urzędzie lub na gov.pl)','Polski numer telefonu i e-mail'],cost:'Bezpłatnie',links:['Uzyskaj PESEL (gov.pl)','Profil Zaufany (pz.gov.pl)']},
+card:{t:'Karta pobytu',s:'Aby zostać dłużej, niż pozwala wiza. Od kwietnia 2026 tylko online (MOS).',
+ steps:['Wybierz cel pobytu: praca, studia, rodzina lub firma. Każdy cel ma swoje dokumenty.','Zapłać 2 opłaty przelewem: za wniosek (340 zł lub 440 zł za pobyt i pracę) i za kartę (100 zł). To 2 różne konta, znajdziesz je na stronie urzędu wojewódzkiego.','Wejdź na mos.cudzoziemcy.gov.pl, zaloguj się Profilem Zaufanym, wypełnij formularz i dodaj zdjęcie, strony paszportu i dokumenty.','Jeśli pracodawca lub szkoła musi coś podpisać, MOS wyśle im link. Mają 30 dni.','Podpisz i wyślij. Zachowaj UPO: potwierdza datę złożenia wniosku.','Później pobierz z MOS zaświadczenie o złożeniu wniosku. Dzięki niemu Twój pobyt jest legalny w czasie oczekiwania.','Czekaj na wezwanie do złożenia odcisków palców. Weź oryginał paszportu. Jeśli nie przyjdziesz, sprawa zostanie umorzona, a opłata przepadnie.'],
+ docs:['Paszport: wszystkie strony z pieczątkami, zeskanowane w kolorze','Zdjęcie cyfrowe','Potwierdzenia obu opłat','Dokumenty celu: umowa o pracę, zaświadczenie ze szkoły lub akt małżeństwa','Umowa najmu lub potwierdzenie adresu','Ubezpieczenie zdrowotne (ZUS lub prywatne)','Tłumaczenia dokumentów zagranicznych na polski'],
+ cost:'340 zł (440 zł za pobyt i pracę) + 100 zł za kartę',warn:'Wyślij wniosek przed końcem wizy lub pobytu (bezpieczniej tydzień wcześniej). Zaświadczenie i UPO nie pozwalają na wyjazd z Polski.',links:['MOS: wniosek online','MOS pytania i odpowiedzi (UdSC)','Opłaty (UdSC)']},
+work:{t:'Pracuj legalnie',s:'Większość Marokańczyków potrzebuje zezwolenia. Pracodawca składa wniosek online.',
+ steps:['Pracodawca składa wniosek o zezwolenie na pracę na praca.gov.pl. Od czerwca 2025 tylko online.','Albo Ty składasz w MOS wniosek o zezwolenie na pobyt i pracę (jednolite zezwolenie). Pracodawca podpisuje część online.','Przed rozpoczęciem pracy weź pisemną umowę w języku, który rozumiesz. Zachowaj kopię.','Nie zaczynaj pracy przed otrzymaniem zezwolenia. Wiza turystyczna ani wiza innego kraju Schengen nie pozwala pracować w Polsce.','Chcesz zmienić pracodawcę? Zwykle najpierw potrzebne jest nowe zezwolenie. Zapytaj przed zmianą.'],
+ docs:['Paszport','Wiza lub karta pobytu','Podpisana umowa','Dyplom lub potwierdzenie kwalifikacji (jeśli wymagane)'],
+ cost:'Zezwolenie na pracę: płaci pracodawca. Karta pobytu i pracy: 440 zł + 100 zł.',warn:'Praca bez zezwolenia może skończyć się karą i nakazem opuszczenia Polski. Jeśli szef nie płaci lub zabiera paszport, skontaktuj się z Państwową Inspekcją Pracy (PIP).',links:['Zezwolenie na pracę: informacje (Zielona Linia)','Zezwolenie na pobyt i pracę (MOS)','Państwowa Inspekcja Pracy (PIP)']},
+family:{t:'Sprowadź rodzinę',s:'Żona lub mąż i dzieci mogą do Ciebie dołączyć.',
+ steps:['Zwykle najpierw potrzebujesz karty pobytu i pewnego czasu legalnego pobytu w Polsce. Sprawdź dokładne zasady dla swojej sytuacji w MOS.','Pokaż mieszkanie, stały dochód i ubezpieczenie zdrowotne dla rodziny.','Członek rodziny składa wniosek w MOS, jeśli jest już w Polsce, albo prosi o wizę w Ambasadzie RP w Rabacie.','Marokańskie dokumenty (akt małżeństwa, urodzenia) wymagają tłumaczenia przysięgłego na polski.'],
+ docs:['Akt małżeństwa + tłumaczenie','Akty urodzenia dzieci + tłumaczenie','Twoja karta pobytu','Umowa najmu','Potwierdzenie dochodu (umowa, PIT)','Ubezpieczenie zdrowotne'],
+ cost:'340 zł + 100 zł za kartę na osobę (karta za pół ceny dla dzieci poniżej 16 lat)',links:['MOS: cel rodzinny']},
+permanent:{t:'Zostań na stałe (5 lat)',s:'Karta rezydenta długoterminowego UE: ważna 5 lat.',
+ steps:['Mieszkaj legalnie w Polsce 5 lat bez długich wyjazdów (maks. 6 miesięcy jednorazowo, 10 miesięcy łącznie).','Miej stały legalny dochód przez ostatnie 3 lata i ubezpieczenie zdrowotne.','Zdaj egzamin z polskiego na poziomie B1 albo miej świadectwo polskiej szkoły.','Złóż wniosek online w MOS.'],
+ docs:['Certyfikat z polskiego B1','Zeznania podatkowe PIT za 3 lata','Umowy o pracę','Umowa najmu lub dokument własności','Ubezpieczenie zdrowotne','Strony paszportu'],
+ cost:'640 zł + 100 zł za kartę',links:['Rezydent długoterminowy UE (UdSC)','Egzamin z języka polskiego (B1)']},
+health:{t:'Ubezpieczenie zdrowotne',s:'Z umową o pracę jesteś ubezpieczony (NFZ).',
+ steps:['Przy umowie o pracę pracodawca zgłasza Cię do ZUS. Ty i rodzina możecie bezpłatnie chodzić do lekarzy NFZ.','Sprawdź to w aplikacji IKP lub na pacjent.gov.pl (logowanie Profilem Zaufanym).','Nie masz umowy? Możesz podpisać dobrowolną umowę z NFZ lub kupić ubezpieczenie prywatne. Jest potrzebne do karty pobytu.','Wybierz lekarza rodzinnego (POZ) blisko domu i podpisz tam deklarację.'],
+ docs:['PESEL','Umowa o pracę','Potwierdzenie zgłoszenia do ZUS od pracodawcy'],cost:'Bezpłatnie przy umowie o pracę',links:['Internetowe Konto Pacjenta (pacjent.gov.pl)','Narodowy Fundusz Zdrowia (NFZ)']},
+drive:{t:'Prawo jazdy',s:'Używaj marokańskiego prawa jazdy przez krótki czas, potem je wymień.',
+ steps:['Gdy mieszkasz w Polsce, prawo jazdy spoza UE zwykle jest ważne 6 miesięcy od początku pobytu. Sprawdź swoją sytuację.','Wymień je na polskie w wydziale komunikacji urzędu miasta lub starostwa.','Może być potrzebne tłumaczenie przysięgłe marokańskiego prawa jazdy.','Poczekaj na nowy dokument i odbierz go.'],
+ docs:['Marokańskie prawo jazdy + tłumaczenie przysięgłe','Paszport i karta pobytu','Zdjęcie 35×45 mm','Zameldowanie'],cost:'Około 100 zł + tłumaczenie (sprawdź w urzędzie)',links:['Wymiana zagranicznego prawa jazdy (przykład: Warszawa)']},
+help:{t:'Bezpłatna pomoc',s:'Infolinie i urzędy, które pomagają cudzoziemcom.',
+ steps:['Zielona Linia: zadzwoń pod 19524 w sprawie pracy i pobytu (opłata jak za zwykłe połączenie).','Urząd wojewódzki ma punkt informacyjny dla cudzoziemców.','Nieodpłatna pomoc prawna jest w każdym mieście. Umów wizytę online.','Paszport marokański i sprawy stanu cywilnego: Ambasada Maroka w Warszawie.'],
+ links:['Zadzwoń: Zielona Linia 19524','Strona Zielonej Linii','Umów bezpłatną pomoc prawną','Informacje dla cudzoziemców, urząd w Poznaniu (przykład)']}
+};
+for (const x of TOPICS){ const p = PL[x.id]; x.t.pl = p.t; x.s.pl = p.s; x.steps.pl = p.steps; if (x.docs) x.docs.pl = p.docs; if (x.cost) x.cost.pl = p.cost; if (x.warn) x.warn.pl = p.warn; x.links.forEach((k, i) => k.l.pl = p.links[i]); }
+
 const $ = id => document.getElementById(id);
 const app = $('app');
 let lang = pickLang();
@@ -221,7 +262,7 @@ const t = (k, v={}) => (T[lang][k] || T.en[k]).replace(/\{(\w+)\}/g, (_, x) => v
 const L = o => o ? (o[lang] || o.en) : '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const checks = JSON.parse(localStorage.getItem('wraqi-checks') || '{}');
-const loc = () => ({en:'en-GB',fr:'fr-FR',ar:'ar-MA',ary:'ar-MA'}[lang]);
+const loc = () => ({en:'en-GB',fr:'fr-FR',ar:'ar-MA',ary:'ar-MA',pl:'pl-PL'}[lang]);
 
 function applyLang(){
   const rtl = lang === 'ar' || lang === 'ary';
