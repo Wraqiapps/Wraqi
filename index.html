@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wraqi: your papers in Poland, step by step</title>
+<meta name="description" content="Simple steps for residence card, work permit, PESEL and more in Poland. Arabic, Darija, French, English.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wraqi">
+<meta name="theme-color" content="#0f3d91">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f3d91'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0f3d91;--yellow:#ffd84a;--green:#12a150;--red:#c92a2a;--bg:#f5f7fb;--card:#fff;--ink:#101418;--muted:#4b5563;--line:#e5e7eb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:17px/1.5 Manrope,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+[lang=ar] body,[lang=ary] body{font-family:Cairo,Manrope,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 14px;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.3px;cursor:pointer}
+h1 b{color:var(--yellow)}
+.tag{max-width:760px;margin:2px auto 0;font-size:14px;opacity:.9}
+.lang{margin-inline-start:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;font:inherit;font-size:15px;padding:8px 6px;min-height:44px}
+.lang option{color:#101418}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.country{display:inline-block;background:#fff;color:var(--blue);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.deadline h2{font-size:18px;margin:0 0 8px}
+.deadline input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cbd2dc;border-radius:10px;width:100%;max-width:260px;background:#fff;color:#101418;min-height:46px}
+#dlOut{margin-top:10px;font-weight:700}
+#dlOut.ok{color:var(--green)}#dlOut.soon{color:#b45309}#dlOut.late{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.topic{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:inherit;width:100%}
+.topic:hover{border-color:var(--blue)}
+.topic:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.ico{flex:none;font-size:28px;line-height:1;width:48px;height:48px;border-radius:12px;background:#eef3ff;display:flex;align-items:center;justify-content:center}
+.topic b{display:block;font-size:17px}
+.topic span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.prog{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:var(--green)}
+button.back{font:inherit;font-weight:700;border:0;background:none;color:var(--blue);padding:8px 0;min-height:44px;cursor:pointer}
+.detail h2{font-size:24px;margin:4px 0 4px;display:flex;gap:10px;align-items:center}
+.detail .intro{color:var(--muted);margin:0 0 14px}
+.detail h3{font-size:16px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.4px;color:var(--blue)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:44px;margin:0 0 12px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.docs label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.docs label:last-child{border-bottom:0}
+.docs input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--green)}
+.docs input:checked+span{text-decoration:line-through;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.cost{font-size:18px;font-weight:800}
+.warn{background:#fff4e5;border-color:#ffd8a8}
+.warn h3{color:#b45309}
+.links a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--blue);font-weight:700;text-decoration:none}
+.links a:last-child{border-bottom:0}
+.links a::after{content:'↗';flex:none}
+.legal{font-size:13px;color:var(--muted);text-align:center;margin-top:24px}
+.share{display:block;margin:18px auto 0;font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:var(--yellow);color:#101418;cursor:pointer}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eef0f3;--muted:#a3aab5;--line:#262a31}.ico{background:#1f2a44}.warn{background:#2b2113;border-color:#5c4419}.links a,button.back,.detail h3{color:#8fb3ff}.warn h3{color:#fbbf24}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1 id="home">Wraqi <b>وراقي</b></h1>
+    <select class="lang" id="lang" aria-label="Language">
+      <option value="ary">الدارجة</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
+    </select>
+  </div>
+  <div class="tag"><span data-t="tagline"></span><br><span class="country">🇵🇱 <span data-t="country"></span></span></div>
+</header>
+<main id="app"></main>
+
+<script>
+const T = {
+en:{tagline:'Your papers in Poland, step by step.',country:'Poland',dlTitle:'When does your visa or card end?',dlHelp:'Enter the date. We tell you when to apply.',
+ dlLate:'This date has passed. Call Zielona Linia 19524 or your voivodeship office today.',dlNow:'Only {d} days left! Apply in MOS today.',dlOk:'{d} days left. Apply in MOS by {date} (one week early is safer).',
+ steps:'Steps',docs:'Prepare these papers',docsNote:'Tick each paper when you have it. Saved on your phone.',cost:'Cost',warn:'Be careful',links:'Official pages',back:'← Back',
+ ready:'{n} of {m} papers ready',share:'Share this app',copied:'Link copied!',
+ legal:'This is simple guidance, not legal advice. Rules change. Always check the official page or ask the office. Updated December 2026.'},
+fr:{tagline:'Vos papiers en Pologne, étape par étape.',country:'Pologne',dlTitle:'Quand finit votre visa ou votre carte ?',dlHelp:'Entrez la date. On vous dit quand faire la demande.',
+ dlLate:'Cette date est passée. Appelez la Zielona Linia 19524 ou votre bureau de voïvodie aujourd’hui.',dlNow:'Plus que {d} jours ! Faites la demande sur MOS aujourd’hui.',dlOk:'Il reste {d} jours. Faites la demande sur MOS avant le {date} (une semaine avant, c’est plus sûr).',
+ steps:'Étapes',docs:'Papiers à préparer',docsNote:'Cochez chaque papier quand vous l’avez. Enregistré sur votre téléphone.',cost:'Prix',warn:'Attention',links:'Pages officielles',back:'← Retour',
+ ready:'{n} sur {m} papiers prêts',share:'Partager l’appli',copied:'Lien copié !',
+ legal:'Ceci est un guide simple, pas un conseil juridique. Les règles changent. Vérifiez toujours la page officielle ou demandez au bureau. Mis à jour en décembre 2026.'},
+ar:{tagline:'أوراقك في بولندا، خطوة بخطوة.',country:'بولندا',dlTitle:'متى تنتهي تأشيرتك أو بطاقتك؟',dlHelp:'أدخل التاريخ، ونخبرك متى تقدّم الطلب.',
+ dlLate:'هذا التاريخ قد مضى. اتصل اليوم بالخط الأخضر 19524 أو بمكتب المحافظة (أوجوند فويفودسكي).',dlNow:'بقي {d} أيام فقط! قدّم الطلب في MOS اليوم.',dlOk:'بقي {d} يومًا. قدّم الطلب في MOS قبل {date} (الأفضل قبل أسبوع).',
+ steps:'الخطوات',docs:'جهّز هذه الأوراق',docsNote:'ضع علامة على كل ورقة عندما تجهز. تُحفظ في هاتفك.',cost:'التكلفة',warn:'انتبه',links:'الصفحات الرسمية',back:'→ رجوع',
+ ready:'{n} من {m} أوراق جاهزة',share:'شارك التطبيق',copied:'تم نسخ الرابط!',
+ legal:'هذه إرشادات مبسطة وليست استشارة قانونية. القوانين تتغير. تأكد دائمًا من الصفحة الرسمية أو اسأل المكتب. آخر تحديث: ديسمبر 2026.'},
+ary:{tagline:'الوراق ديالك فبولونيا، خطوة بخطوة.',country:'بولونيا',dlTitle:'فوقاش كتسالي الفيزا ولا الكارط ديالك؟',dlHelp:'دخّل التاريخ، ونقولو ليك فوقاش خاصك تدير الطلب.',
+ dlLate:'هاد التاريخ فات. عيّط اليوم للخط الأخضر 19524 ولا سير للولاية (أوجوند فويفودسكي).',dlNow:'بقاو غير {d} أيام! دير الطلب فـ MOS اليوم.',dlOk:'باقي {d} يوم. دير الطلب فـ MOS قبل {date} (حسن قبل بسيمانة).',
+ steps:'الخطوات',docs:'وجّد هاد الوراق',docsNote:'دير علامة على كل ورقة ملي تكون عندك. كتبقى محفوظة فالتيليفون.',cost:'شحال كتخلّص',warn:'رد البال',links:'الصفحات الرسمية',back:'→ رجوع',
+ ready:'{n} من {m} وراق واجدين',share:'بارطاجي التطبيق',copied:'تكوبيا الرابط!',
+ legal:'هادي غير نصائح بسيطة، ماشي استشارة قانونية. القوانين كتبدّل. ديما تأكد من الصفحة الرسمية ولا سول فالإدارة. آخر تحديث: دجنبر 2026.'}
+};
+
+const TOPICS = [
+{id:'address',icon:'🏠',
+ t:{en:'Register your address',fr:'Déclarer votre adresse',ar:'تسجيل عنوان السكن',ary:'سجّل العنوان ديالك'},
+ s:{en:'Meldunek: tell the city where you live. Free.',fr:'Meldunek : dire à la mairie où vous habitez. Gratuit.',ar:'ميلدونيك: أخبر البلدية أين تسكن. مجاني.',ary:'ميلدونيك: قول للبلدية فين ساكن. فابور.'},
+ steps:{
+  en:['Ask your landlord to sign the form (zgłoszenie pobytu) saying you live there.','Go to your city office (Urząd Miasta or Urząd Gminy), registration desk. Non-EU citizens can’t do this online.','Do it in your first days at a new address. The official page says by the 4th day.','If you have no PESEL yet, you usually get it at the same time. Ask for it.'],
+  fr:['Demandez à votre propriétaire de signer le formulaire (zgłoszenie pobytu) qui dit que vous habitez là.','Allez à la mairie (Urząd Miasta ou Urząd Gminy), guichet des déclarations. Hors UE, ce n’est pas possible en ligne.','Faites-le dans les premiers jours à une nouvelle adresse. La page officielle dit : au plus tard le 4e jour.','Si vous n’avez pas encore de PESEL, vous le recevez en général en même temps. Demandez-le.'],
+  ar:['اطلب من صاحب السكن أن يوقّع الاستمارة (zgłoszenie pobytu) التي تثبت أنك تسكن هناك.','اذهب إلى مكتب البلدية (Urząd Miasta أو Urząd Gminy)، شباك التسجيل. لا يمكن لغير مواطني الاتحاد الأوروبي فعل ذلك عبر الإنترنت.','افعل ذلك في الأيام الأولى في العنوان الجديد. الصفحة الرسمية تقول: قبل اليوم الرابع.','إذا لم يكن لديك رقم PESEL بعد، فغالبًا تحصل عليه في نفس الوقت. اطلبه.'],
+  ary:['طلب من مول الدار يسني الورقة (zgłoszenie pobytu) اللي كتقول بلي ساكن تمّا.','سير للبلدية (Urząd Miasta ولا Urząd Gminy)، الگيشي ديال التسجيل. اللي ماشي من أوروبا ما يقدرش يديرها فالأنترنيت.','ديرها فالأيام اللولين فالدار الجديدة. الصفحة الرسمية كتقول: قبل النهار الرابع.','إلا ما عندكش PESEL، غالبا كيعطيوه ليك فنفس الوقت. طلبو.']},
+ docs:{en:['Passport','Visa, residence card, or MOS certificate of filing','Rental contract','Form signed by the landlord'],fr:['Passeport','Visa, carte de séjour ou attestation de dépôt MOS','Contrat de location','Formulaire signé par le propriétaire'],ar:['جواز السفر','التأشيرة أو بطاقة الإقامة أو شهادة إيداع الطلب من MOS','عقد الكراء','الاستمارة موقّعة من صاحب السكن'],ary:['الباسبور','الفيزا ولا كارط سيجور ولا شهادة الإيداع ديال MOS','عقد الكرا','الورقة مسنية من مول الدار']},
+ cost:{en:'Free (a paper confirmation costs 17 zł)',fr:'Gratuit (une attestation papier coûte 17 zł)',ar:'مجاني (شهادة ورقية تكلف 17 زلوتي)',ary:'فابور (الشهادة فالورق بـ 17 زلوتي)'},
+ warn:{en:'If the landlord refuses to sign, you can still apply and explain in writing. The office will check.',fr:'Si le propriétaire refuse de signer, vous pouvez quand même déposer et expliquer par écrit. Le bureau vérifiera.',ar:'إذا رفض صاحب السكن التوقيع، يمكنك التقديم وشرح السبب كتابيًا، والمكتب سيتحقق.',ary:'إلا رفض مول الدار يسني، تقدر تقدّم وتشرح بالكتابة علاش. الإدارة غادي تتأكد.'},
+ links:[{u:'https://www.gov.pl/web/gov/zamelduj-sie-na-pobyt-staly-dla-cudzoziemcow-en',l:{en:'Register your address (gov.pl)',fr:'Déclarer son adresse (gov.pl)',ar:'تسجيل العنوان (gov.pl)',ary:'تسجيل العنوان (gov.pl)'}}]},
+
+{id:'pesel',icon:'🔢',
+ t:{en:'PESEL and Trusted Profile',fr:'PESEL et Profil de confiance',ar:'رقم PESEL والملف الموثوق',ary:'النمرة PESEL والـ Profil Zaufany'},
+ s:{en:'Your ID number in Poland and your free online login.',fr:'Votre numéro en Pologne et votre connexion en ligne gratuite.',ar:'رقمك الشخصي في بولندا ودخولك المجاني للمواقع الحكومية.',ary:'النمرة ديالك فبولونيا والدخول الفابور للسيتات ديال الدولة.'},
+ steps:{
+  en:['PESEL: you get it when you register your address. If you can’t register, ask for it at any city office with the PESEL form. Free.','Trusted Profile (Profil Zaufany) is your free online signature. You need it to apply for the residence card in MOS.','Easiest way: open your Polish bank app or website and look for “Profil Zaufany”. You need a PESEL.','No Polish bank? Go to a city office, ZUS or tax office with your passport and ask for it.'],
+  fr:['PESEL : vous le recevez en déclarant votre adresse. Sinon, demandez-le dans n’importe quelle mairie avec le formulaire PESEL. Gratuit.','Le Profil de confiance (Profil Zaufany) est votre signature en ligne gratuite. Il faut l’avoir pour demander la carte de séjour sur MOS.','Le plus simple : dans l’appli ou le site de votre banque polonaise, cherchez « Profil Zaufany ». Il faut un PESEL.','Pas de banque polonaise ? Allez à la mairie, au ZUS ou au bureau des impôts avec votre passeport.'],
+  ar:['PESEL: تحصل عليه عند تسجيل عنوانك. إذا لم تستطع التسجيل، اطلبه في أي مكتب بلدية باستمارة PESEL. مجاني.','الملف الموثوق (Profil Zaufany) هو توقيعك الإلكتروني المجاني. تحتاجه لطلب بطاقة الإقامة في MOS.','أسهل طريقة: افتح تطبيق أو موقع بنكك البولندي وابحث عن «Profil Zaufany». تحتاج رقم PESEL.','ليس لديك بنك بولندي؟ اذهب إلى البلدية أو ZUS أو مكتب الضرائب بجواز سفرك واطلبه.'],
+  ary:['PESEL: كيعطيوه ليك ملي كتسجل العنوان. إلا ما قدرتيش تسجل، طلبو فأي بلدية بالورقة ديال PESEL. فابور.','Profil Zaufany هو السينياتور ديالك فالأنترنيت، فابور. خاصك بيه باش تطلب كارط سيجور فـ MOS.','أسهل طريقة: حل الأپليكاسيون ديال البنكة البولونية وقلّب على «Profil Zaufany». خاصك PESEL.','ما عندكش بنكة بولونية؟ سير للبلدية ولا ZUS ولا الضرائب بالباسبور وطلبو.']},
+ docs:{en:['Passport','PESEL form (from the office or gov.pl)','Polish phone number and email'],fr:['Passeport','Formulaire PESEL (au bureau ou sur gov.pl)','Numéro de téléphone polonais et e-mail'],ar:['جواز السفر','استمارة PESEL (من المكتب أو gov.pl)','رقم هاتف بولندي وبريد إلكتروني'],ary:['الباسبور','الورقة ديال PESEL (من الإدارة ولا gov.pl)','نمرة تيليفون بولونية و إيمايل']},
+ cost:{en:'Free',fr:'Gratuit',ar:'مجاني',ary:'فابور'},
+ links:[{u:'https://www.gov.pl/web/gov/uzyskaj-numer-pesel--usluga-dla-cudzoziemcow-en',l:{en:'Get a PESEL (gov.pl)',fr:'Obtenir un PESEL (gov.pl)',ar:'الحصول على PESEL (gov.pl)',ary:'خود PESEL (gov.pl)'}},{u:'https://pz.gov.pl',l:{en:'Trusted Profile (pz.gov.pl)',fr:'Profil de confiance (pz.gov.pl)',ar:'الملف الموثوق (pz.gov.pl)',ary:'Profil Zaufany (pz.gov.pl)'}}]},
+
+{id:'card',icon:'🪪',
+ t:{en:'Residence card (karta pobytu)',fr:'Carte de séjour (karta pobytu)',ar:'بطاقة الإقامة (karta pobytu)',ary:'كارط سيجور (karta pobytu)'},
+ s:{en:'To stay longer than your visa. Since April 2026, online only (MOS).',fr:'Pour rester plus que votre visa. Depuis avril 2026, seulement en ligne (MOS).',ar:'للبقاء أطول من تأشيرتك. منذ أبريل 2026 عبر الإنترنت فقط (MOS).',ary:'باش تبقى كثر من الفيزا. من أبريل 2026 غير فالأنترنيت (MOS).'},
+ steps:{
+  en:['Choose your reason: work, study, family or business. Each reason has its own papers.','Pay 2 fees by bank transfer: the application (340 zł, or 440 zł for residence + work) and the card (100 zł). They go to 2 different accounts. Find them on your voivodeship office website.','Go to mos.cudzoziemcy.gov.pl, log in with your Trusted Profile, fill in the form and add your photo, passport pages and papers.','If your employer or school must sign a part, MOS sends them a link. They have 30 days.','Sign and send. Keep the UPO receipt: it proves the date you applied.','Later, download the certificate of filing (zaświadczenie) from MOS. With it, your stay is legal while you wait.','Wait for the letter that calls you to give fingerprints. Bring your original passport. If you miss it, the case is closed and the money is lost.'],
+  fr:['Choisissez votre motif : travail, études, famille ou entreprise. Chaque motif a ses papiers.','Payez 2 frais par virement : la demande (340 zł, ou 440 zł pour séjour + travail) et la carte (100 zł). Ce sont 2 comptes différents, indiqués sur le site de votre voïvodie.','Allez sur mos.cudzoziemcy.gov.pl, connectez-vous avec le Profil de confiance, remplissez le formulaire, ajoutez photo, pages du passeport et papiers.','Si votre employeur ou école doit signer une partie, MOS leur envoie un lien. Ils ont 30 jours.','Signez et envoyez. Gardez le reçu UPO : il prouve la date de votre demande.','Ensuite, téléchargez l’attestation de dépôt (zaświadczenie) sur MOS. Avec elle, votre séjour reste légal pendant l’attente.','Attendez la lettre de convocation pour les empreintes. Apportez votre passeport original. Si vous ne venez pas, le dossier est fermé et l’argent perdu.'],
+  ar:['اختر سبب الإقامة: عمل، دراسة، عائلة أو مشروع تجاري. لكل سبب أوراقه.','ادفع رسمين بتحويل بنكي: رسم الطلب (340 زلوتي، أو 440 للإقامة والعمل) ورسم البطاقة (100 زلوتي). لكل رسم حساب مختلف، تجده في موقع مكتب المحافظة.','ادخل إلى mos.cudzoziemcy.gov.pl بالملف الموثوق، املأ الاستمارة وأضف الصورة وصفحات الجواز والأوراق.','إذا كان على المشغّل أو المدرسة توقيع جزء، يرسل لهم MOS رابطًا. لديهم 30 يومًا.','وقّع وأرسل. احتفظ بوصل UPO: فهو يثبت تاريخ طلبك.','بعد ذلك، حمّل شهادة الإيداع (zaświadczenie) من MOS. بها تبقى إقامتك قانونية أثناء الانتظار.','انتظر رسالة الاستدعاء لأخذ البصمات. أحضر جوازك الأصلي. إذا لم تحضر يُغلق الملف وتضيع الرسوم.'],
+  ary:['ختار السبب: خدمة، قراية، عائلة ولا بيزنس. كل سبب عندو الوراق ديالو.','خلّص جوج خلصات بالفيرمو: الطلب (340 زلوتي، ولا 440 للإقامة والخدمة) والكارط (100 زلوتي). كل وحدة فحساب بوحدو، لقاهم فالسيت ديال الولاية.','دخل لـ mos.cudzoziemcy.gov.pl بـ Profil Zaufany، عمّر الفورمولير وزيد التصويرة والصفحات ديال الباسبور والوراق.','إلا كان الپاطرون ولا المدرسة خاصهم يسنيو شي حاجة، MOS كيصيفط ليهم رابط. عندهم 30 يوم.','سني وصيفط. خلّي عندك الوصل UPO: هو اللي كيبيّن نهار درتي الطلب.','من بعد، طلّع شهادة الإيداع (zaświadczenie) من MOS. بيها الإقامة ديالك كتبقى قانونية وانت كتسنا.','تسنا البرية اللي كتعيط ليك للبصمات. جيب الباسبور الأصلي. إلا ما مشيتيش، كيسدّو الملف والفلوس كتمشي.']},
+ docs:{en:['Passport: all pages with stamps, scanned in color','Digital photo','Proof of both payments','Reason papers: work contract, school certificate or marriage certificate','Rental contract or address proof','Health insurance proof (ZUS or private)','Polish translations of foreign papers'],fr:['Passeport : toutes les pages avec tampons, scannées en couleur','Photo numérique','Preuves des 2 paiements','Papiers du motif : contrat de travail, attestation d’école ou acte de mariage','Contrat de location ou preuve d’adresse','Preuve d’assurance santé (ZUS ou privée)','Traductions en polonais des papiers étrangers'],ar:['جواز السفر: كل الصفحات المختومة، ممسوحة بالألوان','صورة رقمية','إثبات دفع الرسمين','أوراق السبب: عقد عمل أو شهادة مدرسية أو عقد زواج','عقد الكراء أو إثبات العنوان','إثبات التأمين الصحي (ZUS أو خاص)','ترجمة الأوراق الأجنبية إلى البولندية'],ary:['الباسبور: كل الصفحات اللي فيهم الطوابع، مسكانيين بالألوان','تصويرة رقمية','الوصولات ديال جوج خلصات','وراق السبب: كونطرا ديال الخدمة، شهادة المدرسة ولا عقد الزواج','عقد الكرا ولا ورقة العنوان','ورقة التأمين الصحي (ZUS ولا خاص)','الترجمة للبولونية ديال الوراق اللي من برّا']},
+ cost:{en:'340 zł (440 zł for residence + work) + 100 zł card',fr:'340 zł (440 zł pour séjour + travail) + 100 zł la carte',ar:'340 زلوتي (440 للإقامة والعمل) + 100 زلوتي للبطاقة',ary:'340 زلوتي (440 للإقامة والخدمة) + 100 زلوتي ديال الكارط'},
+ warn:{en:'Send the application before your visa or stay ends (one week early is safer). The certificate and UPO do not let you travel outside Poland.',fr:'Envoyez la demande avant la fin de votre visa ou séjour (une semaine avant, c’est plus sûr). L’attestation et l’UPO ne permettent pas de voyager hors de Pologne.',ar:'أرسل الطلب قبل انتهاء تأشيرتك أو إقامتك (قبل أسبوع أفضل). الشهادة ووصل UPO لا يسمحان بالسفر خارج بولندا.',ary:'صيفط الطلب قبل ما تسالي الفيزا ولا الإقامة (قبل بسيمانة حسن). الشهادة والوصل UPO ما كيخليوكش تسافر برا بولونيا.'},
+ links:[{u:'https://mos.cudzoziemcy.gov.pl',l:{en:'MOS: apply online',fr:'MOS : demande en ligne',ar:'MOS: الطلب عبر الإنترنت',ary:'MOS: دير الطلب أونلاين'}},{u:'https://www.gov.pl/web/udsc/mos-qa',l:{en:'MOS questions and answers (UdSC)',fr:'MOS questions-réponses (UdSC)',ar:'أسئلة وأجوبة MOS (UdSC)',ary:'سؤال وجواب على MOS (UdSC)'}},{u:'https://www.gov.pl/web/udsc/informacja-o-oplatach',l:{en:'Fees (UdSC)',fr:'Frais (UdSC)',ar:'الرسوم (UdSC)',ary:'الخلصات (UdSC)'}}]},
+
+{id:'work',icon:'💼',
+ t:{en:'Work legally',fr:'Travailler légalement',ar:'العمل بشكل قانوني',ary:'خدم بالقانون'},
+ s:{en:'Most Moroccans need a permit. Your employer applies online.',fr:'La plupart des Marocains ont besoin d’un permis. L’employeur le demande en ligne.',ar:'أغلب المغاربة يحتاجون رخصة عمل. المشغّل يطلبها عبر الإنترنت.',ary:'أغلب المغاربة خاصهم رخصة. الپاطرون هو اللي كيطلبها أونلاين.'},
+ steps:{
+  en:['Your employer asks for a work permit (zezwolenie na pracę) on praca.gov.pl. Since June 2025 it is online only.','Or you ask for one card for residence and work (jednolite zezwolenie) in MOS. Your employer signs a part online.','Get a written contract before you start, in a language you understand. Keep a copy.','Don’t start before the permit is ready. A tourist visa or a visa from another Schengen country does not let you work in Poland.','Want to change employer? Usually you need a new permit first. Ask before you move.'],
+  fr:['Votre employeur demande un permis de travail (zezwolenie na pracę) sur praca.gov.pl. Depuis juin 2025, seulement en ligne.','Ou vous demandez une carte séjour + travail (jednolite zezwolenie) sur MOS. L’employeur signe une partie en ligne.','Ayez un contrat écrit avant de commencer, dans une langue que vous comprenez. Gardez une copie.','Ne commencez pas avant d’avoir le permis. Un visa touriste ou un visa d’un autre pays Schengen ne permet pas de travailler en Pologne.','Changer d’employeur ? En général il faut d’abord un nouveau permis. Renseignez-vous avant.'],
+  ar:['المشغّل يطلب رخصة العمل (zezwolenie na pracę) على praca.gov.pl. منذ يونيو 2025 عبر الإنترنت فقط.','أو تطلب أنت بطاقة واحدة للإقامة والعمل (jednolite zezwolenie) في MOS، ويوقّع المشغّل جزءًا منها إلكترونيًا.','احصل على عقد مكتوب قبل البدء، بلغة تفهمها. احتفظ بنسخة.','لا تبدأ العمل قبل جاهزية الرخصة. التأشيرة السياحية أو تأشيرة دولة شنغن أخرى لا تسمح بالعمل في بولندا.','تريد تغيير المشغّل؟ غالبًا تحتاج رخصة جديدة أولًا. اسأل قبل أن تنتقل.'],
+  ary:['الپاطرون كيطلب رخصة الخدمة (zezwolenie na pracę) فـ praca.gov.pl. من يونيو 2025 غير أونلاين.','ولا نتا كتطلب كارط وحدة ديال الإقامة والخدمة (jednolite zezwolenie) فـ MOS، والپاطرون كيسني جزء أونلاين.','خود كونطرا مكتوبة قبل ما تبدا، بلغة كتفهمها. خلّي عندك نسخة.','ما تبداش تخدم قبل ما توجد الرخصة. الفيزا ديال السياحة ولا فيزا ديال بلاد شنغن أخرى ما كتخليكش تخدم فبولونيا.','بغيتي تبدّل الپاطرون؟ غالبا خاصك رخصة جديدة قبل. سوّل قبل ما تبدّل.']},
+ docs:{en:['Passport','Visa or residence card','Signed contract','Diploma or proof of skills (if asked)'],fr:['Passeport','Visa ou carte de séjour','Contrat signé','Diplôme ou preuve de compétences (si demandé)'],ar:['جواز السفر','التأشيرة أو بطاقة الإقامة','العقد موقّعًا','الشهادة أو إثبات الخبرة (إن طُلب)'],ary:['الباسبور','الفيزا ولا كارط سيجور','الكونطرا مسنية','الديبلوم ولا ورقة الخبرة (إلا طلبوها)']},
+ cost:{en:'Work permit: paid by the employer. Residence + work card: 440 zł + 100 zł.',fr:'Permis de travail : payé par l’employeur. Carte séjour + travail : 440 zł + 100 zł.',ar:'رخصة العمل: يدفعها المشغّل. بطاقة الإقامة والعمل: 440 + 100 زلوتي.',ary:'رخصة الخدمة: كيخلصها الپاطرون. كارط الإقامة والخدمة: 440 + 100 زلوتي.'},
+ warn:{en:'Working without a permit can bring a fine and an order to leave Poland. If your boss doesn’t pay you or keeps your passport, contact the labour inspection (PIP).',fr:'Travailler sans permis peut entraîner une amende et une obligation de quitter la Pologne. Si le patron ne paie pas ou garde votre passeport, contactez l’inspection du travail (PIP).',ar:'العمل بدون رخصة قد يؤدي إلى غرامة وأمر بمغادرة بولندا. إذا لم يدفع لك المشغّل أو احتفظ بجوازك، اتصل بمفتشية العمل (PIP).',ary:'الخدمة بلا رخصة تقدر تجيب ليك غرامة وأمر تخرج من بولونيا. إلا الپاطرون ما خلّصكش ولا شدّ ليك الباسبور، تاصل بمفتشية الشغل (PIP).'},
+ links:[{u:'https://zielonalinia.gov.pl/zezwolenie-na-prace-informacje-ogolne/',l:{en:'Work permit: general info (Zielona Linia)',fr:'Permis de travail : infos (Zielona Linia)',ar:'رخصة العمل: معلومات (Zielona Linia)',ary:'رخصة الخدمة: معلومات (Zielona Linia)'}},{u:'https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/',l:{en:'Residence + work card (MOS)',fr:'Carte séjour + travail (MOS)',ar:'بطاقة الإقامة والعمل (MOS)',ary:'كارط الإقامة والخدمة (MOS)'}},{u:'https://www.pip.gov.pl',l:{en:'Labour inspection (PIP)',fr:'Inspection du travail (PIP)',ar:'مفتشية العمل (PIP)',ary:'مفتشية الشغل (PIP)'}}]},
+
+{id:'family',icon:'👨‍👩‍👧',
+ t:{en:'Bring your family',fr:'Faire venir sa famille',ar:'لمّ شمل العائلة',ary:'جيب العائلة ديالك'},
+ s:{en:'Your wife or husband and children can join you.',fr:'Votre conjoint et vos enfants peuvent vous rejoindre.',ar:'يمكن لزوجتك أو زوجك وأطفالك الالتحاق بك.',ary:'المرا ولا الراجل والدراري يقدرو يجيو عندك.'},
+ steps:{
+  en:['You usually need a residence card and some time of legal stay in Poland first. Check the exact rules for your case in MOS.','Show a home, regular income and health insurance for the family.','Your family member applies in MOS if already in Poland, or at the Polish embassy in Rabat for a visa.','Moroccan papers (marriage, birth) need a sworn translation into Polish (tłumacz przysięgły).'],
+  fr:['En général il faut d’abord une carte de séjour et un temps de séjour légal en Pologne. Vérifiez les règles exactes pour votre cas sur MOS.','Montrez un logement, des revenus réguliers et une assurance santé pour la famille.','Votre proche fait la demande sur MOS s’il est déjà en Pologne, ou demande un visa à l’ambassade de Pologne à Rabat.','Les papiers marocains (mariage, naissance) doivent être traduits en polonais par un traducteur assermenté (tłumacz przysięgły).'],
+  ar:['غالبًا تحتاج أولًا بطاقة إقامة ومدة من الإقامة القانونية في بولندا. تحقّق من الشروط الدقيقة لحالتك في MOS.','أثبت وجود سكن ودخل منتظم وتأمين صحي للعائلة.','فرد العائلة يقدّم الطلب في MOS إن كان في بولندا، أو يطلب تأشيرة من سفارة بولندا في الرباط.','الأوراق المغربية (الزواج، الازدياد) تحتاج ترجمة محلّفة إلى البولندية (tłumacz przysięgły).'],
+  ary:['غالبا خاصك كارط سيجور ووقت ديال الإقامة القانونية فبولونيا قبل. شوف الشروط بالضبط ديال الحالة ديالك فـ MOS.','بيّن بلي عندك دار، مدخول منتظم، وتأمين صحي للعائلة.','الفرد من العائلة كيدير الطلب فـ MOS إلا كان فبولونيا، ولا كيطلب الفيزا من سفارة بولونيا فالرباط.','الوراق المغربية (عقد الزواج، عقد الازدياد) خاصها ترجمة محلّفة للبولونية (tłumacz przysięgły).']},
+ docs:{en:['Marriage certificate + Polish translation','Children’s birth certificates + translation','Your residence card','Rental contract','Proof of income (contract, tax papers PIT)','Health insurance'],fr:['Acte de mariage + traduction polonaise','Actes de naissance des enfants + traduction','Votre carte de séjour','Contrat de location','Preuve de revenus (contrat, impôts PIT)','Assurance santé'],ar:['عقد الزواج + ترجمة بولندية','عقود ازدياد الأطفال + ترجمة','بطاقة إقامتك','عقد الكراء','إثبات الدخل (عقد العمل، تصريح الضرائب PIT)','التأمين الصحي'],ary:['عقد الزواج + الترجمة البولونية','عقود الازدياد ديال الدراري + الترجمة','كارط سيجور ديالك','عقد الكرا','ورقة المدخول (الكونطرا، الضرائب PIT)','التأمين الصحي']},
+ cost:{en:'340 zł + 100 zł card for each person (card half price for children under 16)',fr:'340 zł + 100 zł la carte par personne (carte à moitié prix pour les moins de 16 ans)',ar:'340 + 100 زلوتي للبطاقة لكل شخص (نصف ثمن البطاقة لمن هم دون 16 سنة)',ary:'340 + 100 زلوتي ديال الكارط لكل واحد (الكارط بالنص للدراري تحت 16 عام)'},
+ links:[{u:'https://mos.cudzoziemcy.gov.pl',l:{en:'MOS: family reasons',fr:'MOS : motif familial',ar:'MOS: الأسباب العائلية',ary:'MOS: سبب العائلة'}}]},
+
+{id:'permanent',icon:'⭐',
+ t:{en:'Stay for good (5 years)',fr:'Rester durablement (5 ans)',ar:'إقامة طويلة (5 سنوات)',ary:'إقامة طويلة (5 سنين)'},
+ s:{en:'Long-term EU resident card: valid 5 years.',fr:'Carte de résident longue durée UE : valable 5 ans.',ar:'بطاقة مقيم طويل الأمد في الاتحاد الأوروبي: صالحة 5 سنوات.',ary:'كارط ديال مقيم طويل المدة فأوروبا: صالحة 5 سنين.'},
+ steps:{
+  en:['Live legally in Poland for 5 years without long trips (max 6 months at once, 10 months in total).','Have regular legal income for the last 3 years, and health insurance.','Pass a Polish language exam at level B1, or have a diploma from a Polish school.','Apply online in MOS.'],
+  fr:['Vivre légalement en Pologne 5 ans sans longues absences (6 mois max d’un coup, 10 mois au total).','Avoir des revenus légaux réguliers les 3 dernières années, et une assurance santé.','Réussir l’examen de polonais niveau B1, ou avoir un diplôme d’une école polonaise.','Faire la demande en ligne sur MOS.'],
+  ar:['العيش بشكل قانوني في بولندا 5 سنوات دون غياب طويل (6 أشهر كحد أقصى في المرة، و10 أشهر في المجموع).','دخل قانوني منتظم في آخر 3 سنوات، وتأمين صحي.','النجاح في امتحان اللغة البولندية مستوى B1، أو شهادة من مدرسة بولندية.','قدّم الطلب عبر الإنترنت في MOS.'],
+  ary:['عيش بالقانون فبولونيا 5 سنين بلا ما تغيب بزاف (6 شهور فالمرة على الأكثر، و10 شهور فالمجموع).','يكون عندك مدخول قانوني منتظم فآخر 3 سنين، وتأمين صحي.','دوز الامتحان ديال البولونية مستوى B1، ولا يكون عندك ديبلوم من مدرسة بولونية.','دير الطلب أونلاين فـ MOS.']},
+ docs:{en:['Polish B1 certificate','Tax papers (PIT) for 3 years','Work contracts','Rental contract or home papers','Health insurance','Passport pages'],fr:['Certificat de polonais B1','Impôts (PIT) sur 3 ans','Contrats de travail','Contrat de location ou titre du logement','Assurance santé','Pages du passeport'],ar:['شهادة اللغة البولندية B1','تصاريح الضرائب PIT لـ 3 سنوات','عقود العمل','عقد الكراء أو وثائق السكن','التأمين الصحي','صفحات جواز السفر'],ary:['شهادة البولونية B1','الضرائب PIT ديال 3 سنين','الكونطرات ديال الخدمة','عقد الكرا ولا وراق الدار','التأمين الصحي','الصفحات ديال الباسبور']},
+ cost:{en:'640 zł + 100 zł card',fr:'640 zł + 100 zł la carte',ar:'640 + 100 زلوتي للبطاقة',ary:'640 + 100 زلوتي ديال الكارط'},
+ links:[{u:'https://www.gov.pl/web/udsc-en/permit-for-residence-of-a-long-term-eu-resident',l:{en:'Long-term EU resident (UdSC)',fr:'Résident longue durée UE (UdSC)',ar:'مقيم طويل الأمد (UdSC)',ary:'مقيم طويل المدة (UdSC)'}},{u:'https://certyfikatpolski.pl',l:{en:'Polish language exam (B1)',fr:'Examen de polonais (B1)',ar:'امتحان اللغة البولندية (B1)',ary:'الامتحان ديال البولونية (B1)'}}]},
+
+{id:'health',icon:'🏥',
+ t:{en:'Health insurance',fr:'Assurance santé',ar:'التأمين الصحي',ary:'التأمين الصحي'},
+ s:{en:'With a work contract you are insured (NFZ).',fr:'Avec un contrat de travail, vous êtes assuré (NFZ).',ar:'مع عقد عمل تكون مؤمّنًا (NFZ).',ary:'بالكونطرا ديال الخدمة كتكون مأمّن (NFZ).'},
+ steps:{
+  en:['On a work contract (umowa o pracę), your employer registers you at ZUS. You and your family can see NFZ doctors for free.','Check it in the IKP app or on pacjent.gov.pl (log in with your Trusted Profile).','No contract? You can sign a voluntary NFZ contract or buy private insurance. You need insurance for the residence card.','Choose a family doctor (lekarz POZ) near your home and sign the form there.'],
+  fr:['Avec un contrat de travail (umowa o pracę), l’employeur vous déclare au ZUS. Vous et votre famille voyez les médecins NFZ gratuitement.','Vérifiez dans l’appli IKP ou sur pacjent.gov.pl (connexion avec le Profil de confiance).','Pas de contrat ? Vous pouvez signer un contrat NFZ volontaire ou prendre une assurance privée. Elle est nécessaire pour la carte de séjour.','Choisissez un médecin de famille (lekarz POZ) près de chez vous et signez le formulaire sur place.'],
+  ar:['مع عقد عمل (umowa o pracę) يسجّلك المشغّل في ZUS، فتزور أنت وعائلتك أطباء NFZ مجانًا.','تحقّق من ذلك في تطبيق IKP أو موقع pacjent.gov.pl (بالملف الموثوق).','ليس لديك عقد؟ يمكنك توقيع عقد تطوعي مع NFZ أو شراء تأمين خاص. التأمين ضروري لبطاقة الإقامة.','اختر طبيب أسرة (lekarz POZ) قرب سكنك ووقّع الاستمارة عنده.'],
+  ary:['بالكونطرا ديال الخدمة (umowa o pracę)، الپاطرون كيسجلك فـ ZUS. نتا والعائلة تقدرو تشوفو الطبة ديال NFZ فابور.','تأكد من هادشي فالأپليكاسيون IKP ولا فـ pacjent.gov.pl (بـ Profil Zaufany).','ما عندكش كونطرا؟ تقدر تسني عقد بإرادتك مع NFZ ولا تشري تأمين خاص. التأمين ضروري لكارط سيجور.','ختار طبيب العائلة (lekarz POZ) قريب للدار وسني الورقة عندو.']},
+ docs:{en:['PESEL','Work contract','ZUS registration paper from your employer'],fr:['PESEL','Contrat de travail','Attestation d’inscription ZUS de l’employeur'],ar:['رقم PESEL','عقد العمل','ورقة التسجيل في ZUS من المشغّل'],ary:['PESEL','الكونطرا ديال الخدمة','الورقة ديال التسجيل فـ ZUS من الپاطرون']},
+ cost:{en:'Free with a work contract',fr:'Gratuit avec un contrat de travail',ar:'مجاني مع عقد العمل',ary:'فابور بالكونطرا ديال الخدمة'},
+ links:[{u:'https://pacjent.gov.pl',l:{en:'Patient account (pacjent.gov.pl)',fr:'Compte patient (pacjent.gov.pl)',ar:'حساب المريض (pacjent.gov.pl)',ary:'الحساب ديال المريض (pacjent.gov.pl)'}},{u:'https://www.nfz.gov.pl',l:{en:'NFZ health fund',fr:'Caisse de santé NFZ',ar:'صندوق الصحة NFZ',ary:'صندوق الصحة NFZ'}}]},
+
+{id:'drive',icon:'🚗',
+ t:{en:'Driving licence',fr:'Permis de conduire',ar:'رخصة السياقة',ary:'البيرمي'},
+ s:{en:'Use your Moroccan licence for a short time, then exchange it.',fr:'Utilisez le permis marocain un temps, puis échangez-le.',ar:'استعمل رخصتك المغربية مدة قصيرة، ثم بدّلها.',ary:'سوق بالبيرمي المغربي شوية ديال الوقت، ومن بعد بدّلو.'},
+ steps:{
+  en:['Once you live in Poland, a non-EU licence is usually valid for 6 months from the start of your stay. Check for your case.','Exchange it for a Polish licence at your city or county office (Wydział Komunikacji).','You may need a sworn Polish translation of your Moroccan licence.','Wait for the new card, then collect it.'],
+  fr:['Une fois installé en Pologne, un permis hors UE est en général valable 6 mois après le début du séjour. Vérifiez pour votre cas.','Échangez-le contre un permis polonais au bureau de la ville ou du powiat (Wydział Komunikacji).','Une traduction assermentée en polonais de votre permis marocain peut être demandée.','Attendez la nouvelle carte, puis récupérez-la.'],
+  ar:['بعد الاستقرار في بولندا، تكون الرخصة من خارج الاتحاد صالحة غالبًا 6 أشهر من بداية الإقامة. تحقّق من حالتك.','بدّلها برخصة بولندية في مكتب المدينة أو الإقليم (Wydział Komunikacji).','قد تحتاج ترجمة محلّفة إلى البولندية لرخصتك المغربية.','انتظر البطاقة الجديدة ثم استلمها.'],
+  ary:['ملي كتسكن فبولونيا، البيرمي اللي ماشي أوروبي غالبا صالح 6 شهور من بداية الإقامة. تأكد من الحالة ديالك.','بدّلو ببيرمي بولوني فالإدارة ديال المدينة (Wydział Komunikacji).','يقدرو يطلبو منك ترجمة محلّفة بالبولونية ديال البيرمي المغربي.','تسنا الكارط الجديدة ومن بعد سير خودها.']},
+ docs:{en:['Moroccan licence + sworn Polish translation','Passport and residence card','Photo 35×45 mm','Address registration (meldunek)'],fr:['Permis marocain + traduction assermentée','Passeport et carte de séjour','Photo 35×45 mm','Déclaration d’adresse (meldunek)'],ar:['الرخصة المغربية + ترجمة محلّفة','جواز السفر وبطاقة الإقامة','صورة 35×45 مم','تسجيل العنوان (meldunek)'],ary:['البيرمي المغربي + الترجمة المحلّفة','الباسبور وكارط سيجور','تصويرة 35×45','تسجيل العنوان (meldunek)']},
+ cost:{en:'About 100 zł + translation (check at your office)',fr:'Environ 100 zł + traduction (vérifiez au bureau)',ar:'حوالي 100 زلوتي + الترجمة (تحقّق في المكتب)',ary:'تقريبا 100 زلوتي + الترجمة (سوّل فالإدارة)'},
+ links:[{u:'https://warszawa19115.pl/en/-/exchanging-a-foreign-driving-licence-issued-by-a-member-state-of-the-european-union-the-swiss-confederation-efta-a-state-party-to-the-convention-on-road-traffic-or-a-corresponding-model-driving-licence-as-defined-in-these-conventions-for-a-polish-driving-',l:{en:'Exchange a foreign licence (Warsaw example)',fr:'Échanger un permis étranger (exemple Varsovie)',ar:'تبديل رخصة أجنبية (مثال وارسو)',ary:'تبديل البيرمي (مثال وارسو)'}}]},
+
+{id:'help',icon:'📞',
+ t:{en:'Free help',fr:'Aide gratuite',ar:'مساعدة مجانية',ary:'مساعدة فابور'},
+ s:{en:'Phone lines and offices that help foreigners.',fr:'Lignes et bureaux qui aident les étrangers.',ar:'خطوط هاتفية ومكاتب تساعد الأجانب.',ary:'نمرات وإدارات كيعاونو البرانيين.'},
+ steps:{
+  en:['Zielona Linia: call 19524 for work and residence questions (normal call price).','Your voivodeship office (urząd wojewódzki) has an information point for foreigners.','Free legal help (nieodpłatna pomoc prawna) exists in every city. Book a visit online.','For your Moroccan passport or civil papers: the Embassy of Morocco in Warsaw.'],
+  fr:['Zielona Linia : appelez le 19524 pour le travail et le séjour (prix d’un appel normal).','Votre bureau de voïvodie (urząd wojewódzki) a un point d’information pour étrangers.','Aide juridique gratuite (nieodpłatna pomoc prawna) dans chaque ville. Réservez en ligne.','Pour le passeport ou l’état civil marocain : l’Ambassade du Maroc à Varsovie.'],
+  ar:['الخط الأخضر Zielona Linia: اتصل بـ 19524 لأسئلة العمل والإقامة (بثمن مكالمة عادية).','مكتب المحافظة (urząd wojewódzki) فيه نقطة معلومات للأجانب.','المساعدة القانونية المجانية (nieodpłatna pomoc prawna) موجودة في كل مدينة. احجز موعدًا عبر الإنترنت.','لجواز السفر أو الحالة المدنية المغربية: سفارة المغرب في وارسو.'],
+  ary:['Zielona Linia: عيّط لـ 19524 على أسئلة الخدمة والإقامة (بثمن مكالمة عادية).','الولاية (urząd wojewódzki) فيها بلاصة ديال المعلومات للبرانيين.','المساعدة القانونية الفابور (nieodpłatna pomoc prawna) كاينة فكل مدينة. خود موعد أونلاين.','للباسبور ولا الحالة المدنية المغربية: سفارة المغرب فوارسو.']},
+ links:[{u:'tel:19524',l:{en:'Call Zielona Linia 19524',fr:'Appeler Zielona Linia 19524',ar:'اتصل بـ 19524',ary:'عيّط لـ 19524'}},{u:'https://zielonalinia.gov.pl',l:{en:'Zielona Linia website',fr:'Site Zielona Linia',ar:'موقع Zielona Linia',ary:'السيت ديال Zielona Linia'}},{u:'https://np.ms.gov.pl',l:{en:'Book free legal help',fr:'Réserver une aide juridique gratuite',ar:'احجز مساعدة قانونية مجانية',ary:'خود موعد للمساعدة القانونية'}},{u:'https://migrant.poznan.uw.gov.pl/en',l:{en:'Foreigners’ info, Poznań office (example)',fr:'Infos étrangers, voïvodie de Poznań (exemple)',ar:'معلومات للأجانب، محافظة بوزنان (مثال)',ary:'معلومات للبرانيين، ولاية بوزنان (مثال)'}}]}
+];
+
+const $ = id => document.getElementById(id);
+const app = $('app');
+let lang = pickLang();
+function pickLang(){
+  const s = localStorage.getItem('wraqi-lang'); if (s && T[s]) return s;
+  for (const l of navigator.languages || [navigator.language || 'en']){ const c = (l||'').slice(0,2).toLowerCase(); if (T[c]) return c; }
+  return 'en';
+}
+const t = (k, v={}) => (T[lang][k] || T.en[k]).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+const L = o => o ? (o[lang] || o.en) : '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const checks = JSON.parse(localStorage.getItem('wraqi-checks') || '{}');
+const loc = () => ({en:'en-GB',fr:'fr-FR',ar:'ar-MA',ary:'ar-MA'}[lang]);
+
+function applyLang(){
+  const rtl = lang === 'ar' || lang === 'ary';
+  document.documentElement.lang = lang; document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  $('lang').value = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  render();
+}
+
+function home(){
+  const dl = localStorage.getItem('wraqi-deadline') || '';
+  app.innerHTML = `
+  <section class="box deadline"><h2>⏰ ${esc(t('dlTitle'))}</h2>
+    <label for="dl" class="note" style="display:block;margin:0 0 8px">${esc(t('dlHelp'))}</label>
+    <input id="dl" type="date" value="${esc(dl)}"><div id="dlOut" role="status"></div></section>
+  <div class="grid">${TOPICS.map(x => {
+    const n = (L(x.docs)||[]).length, done = (L(x.docs)||[]).filter((_, i) => checks[x.id+i]).length;
+    return `<button class="topic" data-id="${x.id}"><span class="ico" aria-hidden="true">${x.icon}</span><span><b>${esc(L(x.t))}</b><span>${esc(L(x.s))}</span>${done ? `<em class="prog">✓ ${esc(t('ready',{n:done,m:n}))}</em>` : ''}</span></button>`;
+  }).join('')}</div>
+  <button class="share" id="share">📤 ${esc(t('share'))}</button>
+  <p class="legal">${esc(t('legal'))}</p>`;
+  app.querySelectorAll('.topic').forEach(b => b.onclick = () => { location.hash = b.dataset.id; });
+  $('dl').oninput = e => { localStorage.setItem('wraqi-deadline', e.target.value); deadline(); };
+  $('share').onclick = share;
+  deadline();
+}
+
+function deadline(){
+  const v = $('dl').value, out = $('dlOut');
+  out.className = ''; out.textContent = '';
+  if (!v) return;
+  const end = new Date(v + 'T00:00'), now = new Date(); now.setHours(0,0,0,0);
+  const d = Math.round((end - now) / 864e5);
+  if (d < 0){ out.className = 'late'; out.textContent = '⚠️ ' + t('dlLate'); }
+  else if (d <= 7){ out.className = 'soon'; out.textContent = '⚠️ ' + t('dlNow', {d}); }
+  else { const by = new Date(end); by.setDate(by.getDate() - 7); out.className = 'ok'; out.textContent = '✓ ' + t('dlOk', {d, date: by.toLocaleDateString(loc(), {day:'numeric', month:'long', year:'numeric'})}); }
+}
+
+function detail(x){
+  const docs = L(x.docs) || [];
+  app.innerHTML = `<div class="detail">
+  <button class="back" id="back">${esc(t('back'))}</button>
+  <h2><span class="ico" aria-hidden="true">${x.icon}</span>${esc(L(x.t))}</h2>
+  <p class="intro">${esc(L(x.s))}</p>
+  <section class="box"><h3>${esc(t('steps'))}</h3><ol class="steps">${L(x.steps).map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
+  ${docs.length ? `<section class="box docs"><h3>${esc(t('docs'))}</h3>${docs.map((d, i) => `<label><input type="checkbox" data-k="${x.id+i}" ${checks[x.id+i] ? 'checked' : ''}><span>${esc(d)}</span></label>`).join('')}<p class="note">${esc(t('docsNote'))}</p></section>` : ''}
+  ${x.cost ? `<section class="box"><h3>${esc(t('cost'))}</h3><div class="cost">${esc(L(x.cost))}</div></section>` : ''}
+  ${x.warn ? `<section class="box warn"><h3>⚠️ ${esc(t('warn'))}</h3>${esc(L(x.warn))}</section>` : ''}
+  <section class="box links"><h3>${esc(t('links'))}</h3>${x.links.map(k => `<a href="${esc(k.u)}" ${k.u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${esc(L(k.l))}</a>`).join('')}</section>
+  <p class="legal">${esc(t('legal'))}</p></div>`;
+  $('back').onclick = () => { history.length > 1 ? history.back() : (location.hash = ''); };
+  app.querySelectorAll('.docs input').forEach(c => c.onchange = () => { checks[c.dataset.k] = c.checked; localStorage.setItem('wraqi-checks', JSON.stringify(checks)); });
+  scrollTo(0, 0);
+}
+
+async function share(){
+  const url = location.href.split('#')[0];
+  if (navigator.share){ try { await navigator.share({title:'Wraqi وراقي', text:t('tagline'), url}); } catch(e){} return; }
+  try { await navigator.clipboard.writeText(url); $('share').textContent = '✓ ' + t('copied'); } catch(e){}
+}
+
+function render(){
+  const x = TOPICS.find(z => z.id === location.hash.slice(1));
+  x ? detail(x) : home();
+}
+$('lang').onchange = e => { lang = e.target.value; localStorage.setItem('wraqi-lang', lang); applyLang(); };
+$('home').onclick = () => { location.hash = ''; };
+addEventListener('hashchange', render);
+applyLang();
+</script>
+</body>
+</html>
